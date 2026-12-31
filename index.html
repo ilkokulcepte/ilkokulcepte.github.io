@@ -287,6 +287,10 @@ try { for (const k of Object.keys(localStorage)) if (k.startsWith('sinifOyunlari
     #reklam.dolu::before{content:"Reklam";font:700 .72rem var(--display);opacity:.7}
   </style>
   <script>(r=>{if(r.querySelector('ins,iframe,img,a,script,video'))r.classList.add('dolu')})(document.getElementById('reklam'))</script>
+  <p id="ziyaret" hidden>Ziyaretçi: <b></b></p>
+  <style>#ziyaret{position:absolute;right:16px;bottom:14px;margin:0;z-index:2;font:800 1rem/1.2 var(--display);color:var(--ink);white-space:nowrap} #ziyaret[hidden]{display:none}
+  @media (max-width:559px){#ziyaret{right:auto;left:16px;bottom:35px} #home:has(#ziyaret:not([hidden])){padding-bottom:66px}}</style>
+  <script>fetch('https://ilkokulcepte.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():0).then(v=>{const n=v&&String(v.count).replace(/[^0-9]/g,'');if(n){const z=document.getElementById('ziyaret');z.querySelector('b').textContent=(+n).toLocaleString('tr');z.hidden=false}}).catch(()=>{})</script>
 </section>
 
 <style>
