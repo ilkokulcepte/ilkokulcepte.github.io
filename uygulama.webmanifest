@@ -1,0 +1,37 @@
+{
+ "name": "İlkokul Cepte",
+ "short_name": "İlkokul Cepte",
+ "description": "İlkokul Cepte: 1, 2, 3 ve 4. sınıflar için ders ders oyunlar, yarışlar ve simülasyonlar.",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#6fd0ff",
+ "theme_color": "#6fd0ff",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
