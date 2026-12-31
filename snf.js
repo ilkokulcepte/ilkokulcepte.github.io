@@ -4753,7 +4753,7 @@ const Snf = (function(){
       const k = S.ders + '/' + g[0];
       const L = Sinif.OYUNLAR[k] = Sinif.OYUNLAR[k] || [], son = L.length && L[L.length - 1].simge === '🏆' && s === 'mat1b' ? L.length - 1 : L.length;  // yarış sonda kalsın
       L.splice(son, 0, {
-        simge:g[2], ad:g[3],
+        simge:g[2], ad:g[3], kim:g[1], alt:g[4],
         get aciklama(){ isin(s); const y = yildiz(s, g[1]); return g[4] + ' · ' + g[5] + ' soru ' + '★'.repeat(y) + '☆'.repeat(3 - y); },
         res:Rsm.no[g[1]], ac:() => ac(s, g)
       });
@@ -5578,7 +5578,7 @@ const Sml = (function(){
       const k = g[0];
       const L = Sinif.OYUNLAR[k] = Sinif.OYUNLAR[k] || [], son = L.length && L[L.length - 1].simge === '🏆' && 1 ? L.length - 1 : L.length;  // yarış sonda kalsın
       L.splice(son, 0, {
-        simge:g[2], ad:g[3],
+        simge:g[2], ad:g[3], kim:g[1], alt:g[4],
         get aciklama(){ isin(s); const y = yildiz(s, g[1]); return 'Simülasyon: ' + g[4] + ' · ' + g[5] + ' görev ' + '★'.repeat(y) + '☆'.repeat(3 - y); },
         res:Rsm.no[g[1]], ac:() => ac(s, g)
       });
@@ -5591,7 +5591,7 @@ const Sml = (function(){
     const L = D[k].slice().sort((a, b) => no(a) - no(b));
     Sinif.UNITELER[k] = un.concat({ ad:'Simülasyonlar', simge:'🎛️', kucuk:L.length + ' simülasyon', ek:true, res:(Rsm.un[k] || [])[n] });
     Sinif.OYUNLAR[k + '/' + n] = L.map(g => ({
-      simge:g[2], ad:g[3],
+      simge:g[2], ad:g[3], kim:g[1], alt:g[4],
       get aciklama(){ isin('sim', 350); const y = yildiz('sim', g[1]); return (no(g) + 1) + '. ' + bir + ' · ' + g[4] + ' · ' + g[5] + ' görev ' + '★'.repeat(y) + '☆'.repeat(3 - y); },
       res:Rsm.no[g[1]], ac:() => ac('sim', g, n)
     }));

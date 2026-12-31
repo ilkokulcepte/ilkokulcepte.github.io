@@ -119,7 +119,7 @@ const Mat1 = (function(){
   LISTE.forEach(g => {
     const k = '1/mat/' + (g[0] - 1);
     (Sinif.OYUNLAR[k] = Sinif.OYUNLAR[k] || []).push({
-      simge:g[2], ad:g[3],
+      simge:g[2], ad:g[3], kim:g[1], alt:g[4],
       get aciklama(){ isin(); const y = yildiz(g[1]); return g[4] + ' · ' + g[5] + ' soru ' + '★'.repeat(y) + '☆'.repeat(3 - y); },
       ac:() => ac(g)
     });
