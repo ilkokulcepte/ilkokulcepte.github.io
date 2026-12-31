@@ -122,7 +122,7 @@ const Ara = (function(){
     const e = $('home'), a = $('turnBtn'), z = $('clockBtn'), ust = kutu.offsetParent; if(!e || !a || !z || !ust) return;
     const olc = () => { const u = ust.getBoundingClientRect(), x = a.getBoundingClientRect(), y = z.getBoundingClientRect(); return [x.right - u.left - ust.clientLeft, y.left - u.left - ust.clientLeft]; };
     e.classList.remove('dar'); let [x, y] = olc(); if(dar() && y - x < 58){ e.classList.add('dar'); [x, y] = olc(); }
-    kutu.style.setProperty('--ao', (x + y) / 2 + 'px'); if(dar()) kutu.style.removeProperty('--ag'); else kutu.style.setProperty('--ag', Math.min(460, y - x - 24) + 'px');
+    kutu.style.setProperty('--ao', (x + y) / 2 + 'px'); const g = Math.min(130, y - x - 20); e.classList.toggle('yazi', g > 77); kutu.style.setProperty('--ad', (g > 77 ? g : 46) + 'px'); if(dar()) kutu.style.removeProperty('--ag'); else kutu.style.setProperty('--ag', Math.min(460, y - x - 24) + 'px');
   }
   function boy(){ const v = window.visualViewport, h = v ? v.height + v.offsetTop : innerHeight; liste.style.maxHeight = Math.max(150, h - liste.getBoundingClientRect().top - 14) + 'px'; }
   function goster(){
