@@ -1615,11 +1615,11 @@ Object.assign(ODA,{
   ...[[-20,9,5.2,'#6fae58'],[-8,12,3.6,'#84bf63'],[9,12,4.2,'#76b55c'],[22,10,5.6,'#6fae58'],[2,9,2.6,'#93c973']].map(([x,w,h,c])=>[yum([[x*.9,-6.9,-41,[w*.8,h*1.15,2],c,.2,.05]],.45),mv(0,0,0)])]},y:[]}
 });
 Object.keys(ODA).forEach(k=>PARCA['oda_'+k]=()=>birles(ODA[k].m()));
-const or=k=>k.includes('|')?uret(k):HAY[k]?orme(HAY[k].m,k=='karinca'?.026:.033):PARCA[k]();
+const or=k=>k.includes('|')?uret(k):HAY[k]?orme(HAY[k].m,k=='karinca'?.026:.033):(PARCA[k]||(()=>{throw Error('model yok: '+k)}))();
 if(typeof document=='undefined'){onmessage=e=>{const m=or(e.data),T=new Uint32Array(m.T);m.V=m.V instanceof Float32Array?m.V:new Float32Array(m.V);postMessage({k:e.data,V:m.V,T},[m.V.buffer,T.buffer])};return}
 const veri={},bekle={},isciler=[],sira=[],dusuk=[],IS_=Math.max(1,Math.min(3,((typeof navigator!='undefined'&&navigator.hardwareConcurrency)||4)-1));let yerel=false;
 // hazırlanan modeller cihazda saklanır, sonraki açılışta beklenmez
-const SRM='e3612f2c70',dpo=new Promise(ok=>{try{const q=indexedDB.open('cepte3b',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>{const d=q.result;try{const t=d.transaction('m','readwrite'),m=t.objectStore('m'),g=m.get('surum');g.onsuccess=()=>{if(g.result!==SRM){m.clear();m.put(SRM,'surum')}};t.oncomplete=()=>ok(d);t.onerror=t.onabort=()=>ok(null)}catch{ok(null)}};q.onerror=q.onblocked=()=>ok(null);setTimeout(()=>ok(null),900)}catch{ok(null)}});
+const SRM='8f5ed693bc',dpo=new Promise(ok=>{try{const q=indexedDB.open('cepte3b',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>{const d=q.result;try{const t=d.transaction('m','readwrite'),m=t.objectStore('m'),g=m.get('surum');g.onsuccess=()=>{if(g.result!==SRM){m.clear();m.put(SRM,'surum')}};t.oncomplete=()=>ok(d);t.onerror=t.onabort=()=>ok(null)}catch{ok(null)}};q.onerror=q.onblocked=()=>ok(null);setTimeout(()=>ok(null),900)}catch{ok(null)}});
 const dAl=k=>dpo.then(d=>d?new Promise(ok=>{setTimeout(()=>ok(null),700);try{const q=d.transaction('m').objectStore('m').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}}):null);
 const dKoy=(k,v)=>dpo.then(d=>{try{d&&d.transaction('m','readwrite').objectStore('m').put(v,k)}catch{}});
 const kac=()=>{yerel=true;sira.splice(0).forEach(q=>q.ben())};
